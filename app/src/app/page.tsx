@@ -1,11 +1,13 @@
 "use client"
 import { useEffect, useState } from "react"
+import Image from "next/image"
 import Home from "./home/page"
-  const messages = [
-    "initializing modules",
-    "syncing devices",
-    "almost set"
-  ]
+
+const messages = [
+  "initializing modules",
+  "syncing devices",
+  "almost set"
+]
 
 export default function Landing() {
   const [count, setCount] = useState(0)
@@ -55,13 +57,33 @@ export default function Landing() {
 
 
 return (
-  <div className="font-sans flex flex-col items-center justify-center min-h-screen z-1 p-8 text-center lg:-translate-y-10">
-
-    <h1 className="select-none text-white text-xl">welcome to homectrl.</h1>
-    <h1 id="count" className="text-lg text-white/50 mt-10">
-      {Math.round(count)}%
-    </h1> 
-    <p className="text-md text-white/30">{messages[messageIndex]}</p>
-  </div>
+  <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#090b10] p-4 sm:p-8">
+    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(75,92,140,0.12),transparent_38%)]" />
+    <div className="relative aspect-[16/10] w-full max-w-[1200px] overflow-hidden rounded-sm border border-white/10 bg-[#05070c] shadow-[0_24px_80px_rgba(0,0,0,0.55)]">
+      <Image
+        src="/homectrl-spec.png"
+        alt="Homectrl controller system specification"
+        fill
+        priority
+        sizes="(max-width: 1200px) 100vw, 1200px"
+        className="object-contain"
+      />
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#090b10]/70 to-transparent" />
+      <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 sm:bottom-7 sm:left-7 sm:right-7">
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.28em] text-white/50">
+            model 2.0
+          </p>
+          <h1 className="mt-1 text-xl font-medium tracking-tight text-white sm:text-3xl">
+            homectrl
+          </h1>
+        </div>
+        <div className="text-right">
+          <p className="text-sm tabular-nums text-white/80">{Math.round(count)}%</p>
+          <p className="mt-1 text-xs text-white/40">{messages[messageIndex]}</p>
+        </div>
+      </div>
+    </div>
+  </main>
 )
 }
