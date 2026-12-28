@@ -162,21 +162,6 @@ The enclosure packages the controller board, actuator wiring, USB-C and barrel-j
 
 **Full mechanical spec:** [CAD assembly](cad/container/) and [board outline](cad/board/homectrl-v2.step)
 
----
-
-## Known Issues
-
-Revision 2 is currently being manufactured and has not completed hardware bring-up. Firmware and mechanical integration remain in progress.
-
-<details>
-<summary>Errata and planned actions</summary>
-
-| As-built condition | Workaround / next action |
-|---|---|
-| Hardware revision 2 not yet assembled | Complete PCB assembly and electrical bring-up before validating ratings and motor current |
-| Telemetry and network paths under development | Verify WebSocket packet fields and command behavior against real controller hardware |
-| First revision PCB | Available on the archived `rev-A` branch |
-
 </details>
 
 ---
